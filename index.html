@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sony ULT WEAR Headphones</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 40px; }
+        .product-images { position: relative; }
+        .main-image { width: 100%; height: 400px; object-fit: cover; border-radius: 10px; transition: transform 0.3s; }
+        .main-image:hover { transform: scale(1.05); }
+        .thumbnails { display: flex; gap: 10px; margin-top: 15px; overflow-x: auto; }
+        .thumbnail { width: 60px; height: 60px; object-fit: cover; border-radius: 5px; cursor: pointer; opacity: 0.7; transition: opacity 0.3s; }
+        .thumbnail:hover, .thumbnail.active { opacity: 1; border: 2px solid #007bff; }
+        .product-info h1 { font-size: 2rem; margin-bottom: 15px; color: #2c3e50; }
+        .price { font-size: 2.5rem; color: #e74c3c; font-weight: bold; margin: 20px 0; }
+        .original-price { text-decoration: line-through; color: #999; font-size: 1.5rem; margin-right: 10px; }
+        .rating { display: flex; align-items: center; gap: 10px; margin: 15px 0; }
+        .stars { color: #ffa500; }
+        .features { background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0; }
+        .features h3 { margin-bottom: 15px; color: #2c3e50; }
+        .features ul { list-style: none; }
+        .features li { padding: 8px 0; border-bottom: 1px solid #eee; }
+        .features li:before { content: "✓"; color: #28a745; font-weight: bold; margin-right: 10px; }
+        .btn { background: #007bff; color: white; padding: 15px 30px; border: none; border-radius: 5px; font-size: 1.1rem; cursor: pointer; transition: background 0.3s; }
+        .btn:hover { background: #0056b3; transform: translateY(-2px); }
+        .reviews { margin-top: 40px; }
+        .review-card { background: #fff; border: 1px solid #ddd; border-radius: 10px; padding: 20px; margin: 15px 0; transition: box-shadow 0.3s; }
+        .review-card:hover { box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        .review-header { display: flex; justify-content: between; align-items: center; margin-bottom: 10px; }
+        .review-rating { color: #ffa500; }
+        @media (max-width: 768px) {
+            .hero { grid-template-columns: 1fr; }
+            .container { padding: 10px; }
+            .product-info h1 { font-size: 1.5rem; }
+            .price { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <div class="product-images">
+                <img id="mainImage" class="main-image" src="https://m.media-amazon.com/images/I/61bQrYzzSOL._AC_SL1500.jpg" alt="Sony ULT WEAR Headphones">
+                <div class="thumbnails">
+                    <img class="thumbnail active" src="https://m.media-amazon.com/images/I/61bQrYzzSOL._AC_SL1500.jpg" alt="Main view" onclick="changeImage(this)">
+                    <img class="thumbnail" src="https://m.media-amazon.com/images/I/41yLQj608fL._AC_SL1500.jpg" alt="Side view" onclick="changeImage(this)">
+                    <img class="thumbnail" src="https://m.media-amazon.com/images/I/51wZJOdFxeL._AC_SL1500.jpg" alt="Detail view" onclick="changeImage(this)">
+                    <img class="thumbnail" src="https://m.media-amazon.com/images/I/51XukJWQFHL._AC_SL1500.jpg" alt="Case view" onclick="changeImage(this)">
+                </div>
+            </div>
+            <div class="product-info">
+                <h1>Sony ULT WEAR Over-Ear Noise Canceling Bluetooth Headphones</h1>
+                <p>Premium wireless headphones with Alexa Built-in, comfortable design, 30-hour battery life, and massive bass enhancement. Available in Off White.</p>
+                <div class="rating">
+                    <span class="stars">★★★★☆</span>
+                    <span>4.3 out of 5 (2,233 reviews)</span>
+                </div>
+                <div class="price">
+                    <span class="original-price">$198.00</span>
+                    <span>$178.00</span>
+                </div>
+                <div class="features">
+                    <h3>Key Features</h3>
+                    <ul>
+                        <li>MASSIVE BASS with ULT button for enhanced sound power</li>
+                        <li>Premium noise canceling with dual technology & V1 processor</li>
+                        <li>30-hour battery life with 3-minute quick charging</li>
+                        <li>Crystal clear hands-free calling with beamforming mics</li>
+                        <li>Multipoint connection for two devices simultaneously</li>
+                        <li>Comfortable thermo-foaming design</li>
+                        <li>Swivel fold design with compact carry case</li>
+                    </ul>
+                </div>
+                <button class="btn" onclick="addToCart()">Add to Cart - $178.00</button>
+            </div>
+        </div>
+        
+        <div class="reviews">
+            <h2>Customer Reviews</h2>
+            <div class="review-card">
+                <div class="review-header">
+                    <strong>Best Headphones Ever</strong>
+                    <span class="review-rating">★★★★★</span>
+                </div>
+                <p>"I purchased these headphones a few months ago and they are without a doubt the best headphones I have ever purchased. If you like your headphones that has good bass...these are the ones to get. Great noise cancellation and really comfortable to wear."</p>
+                <small>- Amazon Customer (Verified Purchase)</small>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <strong>Thunderous bass!</strong>
+                    <span class="review-rating">★★★★★</span>
+                </div>
+                <p>"These Sony ult headphones sound amazing! I'm a bass head and this headset handles it effortlessly. Very deep smooth and controlled bass, not overwhelming. The headsets block out outside noise very well and are comfortable to wear for hours."</p>
+                <small>- Sm (Verified Purchase)</small>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function changeImage(thumbnail) {
+            document.getElementById('mainImage').src = thumbnail.src;
+            document.querySelectorAll('.thumbnail').forEach(t => t.classList.remove('active'));
+            thumbnail.classList.add('active');
+        }
+        
+        function addToCart() {
+            alert('Added Sony ULT WEAR Headphones to cart!');
+        }
+    </script>
+</body>
+</html>
